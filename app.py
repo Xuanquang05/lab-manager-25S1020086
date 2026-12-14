@@ -20,4 +20,8 @@ def xem_dang_muon():
 def tra_thiet_bi(ma_tb, so_ngay_giu):
  pass
 if __name__ == "__main__":
- print("Quản lý thiết bị phòng Lab")
+    print("Quản lý thiết bị phòng Lab")
+
+    print("Mượn TB01:", muon_thiet_bi("TB01", "25S1020086", 5))
+    print("Mượn lại TB01:", muon_thiet_bi("TB01", "25S1020099", 3))
+    print("Mượn TB99:", muon_thiet_bi("TB99", "25S1020086", 5))
