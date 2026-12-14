@@ -5,10 +5,23 @@ thiet_bi = [
  {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0},
 ]
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
- pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False
+
+            tb["nguoi_muon"] = ma_sv
+            tb["so_ngay"] = so_ngay
+            return True
+
+    return False
 def xem_dang_muon():
  pass
 def tra_thiet_bi(ma_tb, so_ngay_giu):
  pass
 if __name__ == "__main__":
- print("Quản lý thiết bị phòng Lab")
+    print("Quản lý thiết bị phòng Lab")
+
+    print("Mượn TB01:", muon_thiet_bi("TB01", "25S1020086", 5))
+    print("Mượn lại TB01:", muon_thiet_bi("TB01", "25S1020099", 3))
+    print("Mượn TB99:", muon_thiet_bi("TB99", "25S1020086", 5))
